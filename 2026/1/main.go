@@ -32,10 +32,17 @@ func main() {
 	slices.SortFunc(sorted, func(a, b string) int {
 		return -cmp.Compare(gizmos[a], gizmos[b])
 	})
-
-	fmt.Printf("Top 3: %v, %v and %v\n", sorted[0], sorted[1], sorted[2])
+//
 	a, _ := strconv.Atoi(sorted[0])
 	b, _ := strconv.Atoi(sorted[1])
 	c, _ := strconv.Atoi(sorted[2])
-	fmt.Printf("Result: %v",a*b*c)
+	x, _ := strconv.Atoi(sorted[len(sorted)-1])
+	y, _ := strconv.Atoi(sorted[len(sorted)-2])
+	z, _ := strconv.Atoi(sorted[len(sorted)-3])
+
+	fmt.Printf("   Top 3: %v, %v and %v\n", a,b,c)
+	fmt.Printf("Bottom 3: %v, %v and %v\n", x,y,z)
+
+	fmt.Printf("Part 1 Result: %v\n",a*b*c)
+	fmt.Printf("Part 2 Result: %v\n",x*y*z)
 }

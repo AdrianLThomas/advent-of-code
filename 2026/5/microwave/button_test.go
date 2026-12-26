@@ -112,3 +112,13 @@ func Test_DivideButton_Press(t *testing.T) {
 		})
 	}
 }
+
+func Test_ReplaceButton_Press(t *testing.T) {
+	b := &ReplaceButton{Label: "1->8"}
+	actual := b.Press("101")
+	expected := "808"
+
+	if actual != expected {
+		t.Errorf("Expected: %s, Actual: %s", expected, actual)
+	}
+}

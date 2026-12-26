@@ -29,6 +29,10 @@ type DivideButton struct {
 	NormalButton
 }
 
+type ReplaceButton struct {
+	NormalButton
+}
+
 func (b *MultiplyButton) Press(currentDisplay string) string {
 	current, _ := strconv.Atoi(currentDisplay)
 	label, _ := strconv.Atoi(b.Label)
@@ -45,6 +49,16 @@ func (b *DivideButton) Press(currentDisplay string) string {
 	label, _ := strconv.Atoi(b.Label)
 
 	return strconv.Itoa(current / label)
+}
+
+func (b *ReplaceButton) Press(currentDisplay string) string {
+	if currentDisplay == "0" {
+		return currentDisplay
+	}
+
+	old, new, _ := strings.Cut(b.Label, "->")
+
+	return strings.ReplaceAll(currentDisplay, old, new)
 }
 
 func NewButton(command string) Button {

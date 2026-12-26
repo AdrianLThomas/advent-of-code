@@ -163,4 +163,49 @@ func Test_OctalButton_Press(t *testing.T) {
 	}
 }
 
-// TODO add second press
+func Test_BackspaceButton_Press(t *testing.T) {
+	tests := []struct {
+		name            string
+		label           string
+		initialDisplay  string
+		expectedDisplay string
+		presses         int
+	}{
+		{
+			name:            "removes last digit",
+			label:           "bksp",
+			initialDisplay:  "12345",
+			expectedDisplay: "1234",
+			presses:         1,
+		},
+		{
+			name:            "removes last two digits",
+			label:           "bksp",
+			initialDisplay:  "12345",
+			expectedDisplay: "123",
+			presses:         2,
+		},
+		{
+			name:            "reverts to zero when only 1 digit",
+			label:           "bksp",
+			initialDisplay:  "5",
+			expectedDisplay: "0",
+			presses:         1,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := &BackspaceButton{Label: tt.label}
+
+			actual := tt.initialDisplay
+			for range tt.presses {
+				actual = b.Press(actual)
+			}
+
+			if actual != tt.expectedDisplay {
+				t.Errorf("Expected: %s, Actual: %s", tt.expectedDisplay, actual)
+			}
+		})
+	}
+}

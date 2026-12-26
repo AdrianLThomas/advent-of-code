@@ -37,6 +37,10 @@ type OctalButton struct {
 	NormalButton
 }
 
+type BackspaceButton struct {
+	NormalButton
+}
+
 func (b *MultiplyButton) Press(currentDisplay string) string {
 	current, _ := strconv.Atoi(currentDisplay)
 	label, _ := strconv.Atoi(b.Label)
@@ -69,6 +73,14 @@ func (b *OctalButton) Press(currentDisplay string) string {
 	current, _ := strconv.Atoi(currentDisplay)
 
 	return strconv.FormatInt(int64(current), 8)
+}
+
+func (b *BackspaceButton) Press(currentDisplay string) string {
+	if len(currentDisplay) == 1 {
+		return "0"
+	}
+
+	return currentDisplay[:len(currentDisplay)-1]
 }
 
 func NewButton(command string) Button {

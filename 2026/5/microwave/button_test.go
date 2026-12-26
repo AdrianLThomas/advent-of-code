@@ -73,3 +73,42 @@ func Test_MultiplyButton_Press(t *testing.T) {
 		})
 	}
 }
+
+func Test_DivideButton_Press(t *testing.T) {
+	tests := []struct {
+		name            string
+		label           string
+		initialDisplay  string
+		presses         int
+		expectedDisplay string
+	}{
+		{
+			name:            "divides by displayed value",
+			label:           "7",
+			initialDisplay:  "118",
+			presses:         2,
+			expectedDisplay: "2",
+		},
+		{
+			name:            "replaces when zero",
+			label:           "9",
+			initialDisplay:  "0",
+			presses:         1,
+			expectedDisplay: "0",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := &DivideButton{Label: tt.label}
+			actual := tt.initialDisplay
+			for range tt.presses {
+				actual = b.Press(actual)
+			}
+
+			if actual != tt.expectedDisplay {
+				t.Errorf("Expected: %s, Actual: %s", tt.expectedDisplay, actual)
+			}
+		})
+	}
+}

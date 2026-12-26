@@ -25,11 +25,26 @@ type MultiplyButton struct {
 	NormalButton
 }
 
+type DivideButton struct {
+	NormalButton
+}
+
 func (b *MultiplyButton) Press(currentDisplay string) string {
 	current, _ := strconv.Atoi(currentDisplay)
 	label, _ := strconv.Atoi(b.Label)
 
 	return strconv.Itoa(current * label)
+}
+
+func (b *DivideButton) Press(currentDisplay string) string {
+	if currentDisplay == "0" {
+		return currentDisplay
+	}
+
+	current, _ := strconv.Atoi(currentDisplay)
+	label, _ := strconv.Atoi(b.Label)
+
+	return strconv.Itoa(current / label)
 }
 
 func NewButton(command string) Button {

@@ -122,3 +122,45 @@ func Test_ReplaceButton_Press(t *testing.T) {
 		t.Errorf("Expected: %s, Actual: %s", expected, actual)
 	}
 }
+
+func Test_OctalButton_Press(t *testing.T) {
+	tests := []struct {
+		name            string
+		label           string
+		initialDisplay  string
+		expectedDisplay string
+		presses         int
+	}{
+		{
+			name:            "converts to octal",
+			label:           "oct",
+			initialDisplay:  "123",
+			expectedDisplay: "173",
+			presses:         1,
+		},
+		{
+			name:            "converts to octal twice",
+			label:           "oct",
+			initialDisplay:  "123",
+			expectedDisplay: "255",
+			presses:         2,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := &OctalButton{Label: tt.label}
+
+			actual := tt.initialDisplay
+			for range tt.presses {
+				actual = b.Press(actual)
+			}
+
+			if actual != tt.expectedDisplay {
+				t.Errorf("Expected: %s, Actual: %s", tt.expectedDisplay, actual)
+			}
+		})
+	}
+}
+
+// TODO add second press

@@ -33,6 +33,10 @@ type ReplaceButton struct {
 	NormalButton
 }
 
+type OctalButton struct {
+	NormalButton
+}
+
 func (b *MultiplyButton) Press(currentDisplay string) string {
 	current, _ := strconv.Atoi(currentDisplay)
 	label, _ := strconv.Atoi(b.Label)
@@ -59,6 +63,12 @@ func (b *ReplaceButton) Press(currentDisplay string) string {
 	old, new, _ := strings.Cut(b.Label, "->")
 
 	return strings.ReplaceAll(currentDisplay, old, new)
+}
+
+func (b *OctalButton) Press(currentDisplay string) string {
+	current, _ := strconv.Atoi(currentDisplay)
+
+	return strconv.FormatInt(int64(current), 8)
 }
 
 func NewButton(command string) Button {

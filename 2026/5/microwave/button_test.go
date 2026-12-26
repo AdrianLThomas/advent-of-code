@@ -2,51 +2,74 @@ package microwave
 
 import "testing"
 
-func Test_NormalButton_Press_Appends(t *testing.T) {
-	actual := "1"
-	expected := "122"
-	b := &NormalButton{Label: "2"}
+func Test_NormalButton_Press(t *testing.T) {
+	tests := []struct {
+		name            string
+		label           string
+		initialDisplay  string
+		presses         int
+		expectedDisplay string
+	}{
+		{
+			name:            "appends label",
+			label:           "2",
+			initialDisplay:  "1",
+			presses:         2,
+			expectedDisplay: "122",
+		},
+		{
+			name:            "replaces when zero",
+			label:           "9",
+			initialDisplay:  "0",
+			presses:         1,
+			expectedDisplay: "9",
+		},
+	}
 
-	actual = b.Press(actual)
-	actual = b.Press(actual)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := &NormalButton{Label: tt.label}
+			actual := tt.initialDisplay
+			for range tt.presses {
+				actual = b.Press(actual)
+			}
 
-	if actual != expected {
-		t.Errorf("Expected: %s, Actual: %s", expected, actual)
+			if actual != tt.expectedDisplay {
+				t.Errorf("Expected: %s, Actual: %s", tt.expectedDisplay, actual)
+			}
+		})
 	}
 }
 
-func Test_NormalButton_Press_ReplacesWhenZero(t *testing.T) {
-	existingDisplay := "0"
-	expected := "9"
-	b := &NormalButton{Label: "9"}
-
-	actual := b.Press(existingDisplay)
-
-	if actual != expected {
-		t.Errorf("Expected: %s, Actual: %s", expected, actual)
+func Test_MultiplyButton_Press(t *testing.T) {
+	tests := []struct {
+		name            string
+		label           string
+		initialDisplay  string
+		expectedDisplay string
+	}{
+		{
+			name:            "multiplies",
+			label:           "11",
+			initialDisplay:  "123",
+			expectedDisplay: "1353",
+		},
+		{
+			name:            "returns zero when display zero",
+			label:           "11",
+			initialDisplay:  "0",
+			expectedDisplay: "0",
+		},
 	}
-}
 
-func Test_MultiplyButton_Press_Multiplies(t *testing.T) {
-	existingDisplay := "123"
-	expected := "1353"
-	b := &MultiplyButton{Label: "11"}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			b := &MultiplyButton{Label: tt.label}
+			actual := b.Press(tt.initialDisplay)
 
-	actual := b.Press(existingDisplay)
-
-	if actual != expected {
-		t.Errorf("Expected: %s, Actual: %s", expected, actual)
-	}
-}
-
-func Test_MultiplyButton_Press_ReturnsZeroWhenDisplayZero(t *testing.T) {
-	existingDisplay := "0"
-	expected := "0"
-	b := &MultiplyButton{Label: "11"}
-
-	actual := b.Press(existingDisplay)
-
-	if actual != expected {
-		t.Errorf("Expected: %s, Actual: %s", expected, actual)
+			if actual != tt.expectedDisplay {
+				t.Errorf("Expected: %s, Actual: %s", tt.expectedDisplay, actual)
+			}
+		})
 	}
 }

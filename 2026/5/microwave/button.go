@@ -1,6 +1,9 @@
 package microwave
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 type Button interface {
 	Press(currentDisplay string) string
@@ -23,7 +26,10 @@ type MultiplyButton struct {
 }
 
 func (b *MultiplyButton) Press(currentDisplay string) string {
-	return "0" // TODO
+	current, _ := strconv.Atoi(currentDisplay)
+	label, _ := strconv.Atoi(b.Label)
+
+	return strconv.Itoa(current * label)
 }
 
 func NewButton(command string) Button {

@@ -1,0 +1,39 @@
+package microwave
+
+import "strings"
+
+type Button interface {
+	Press(currentDisplay string) string
+}
+
+type NormalButton struct {
+	Label string
+}
+
+func (b *NormalButton) Press(currentDisplay string) string {
+	if currentDisplay == "0" {
+		return b.Label
+	}
+
+	return currentDisplay + b.Label
+}
+
+type MultiplyButton struct {
+	NormalButton
+}
+
+func (b *MultiplyButton) Press(currentDisplay string) string {
+	return "0" // TODO
+}
+
+func NewButton(command string) Button {
+	if strings.Contains(command, "*") {
+		return &MultiplyButton{
+			Label: command,
+		}
+	}
+
+	return &NormalButton{
+		Label: command,
+	}
+}

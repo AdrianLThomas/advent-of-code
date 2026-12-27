@@ -96,6 +96,13 @@ func Test_DivideButton_Press(t *testing.T) {
 			presses:         1,
 			expectedDisplay: "0",
 		},
+		{
+			name:            "rounds down",
+			label:           "2",
+			initialDisplay:  "9",
+			presses:         2,
+			expectedDisplay: "2",
+		},
 	}
 
 	for _, tt := range tests {
